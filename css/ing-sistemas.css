@@ -1,0 +1,349 @@
+/* ==========================================================================
+   DASHBOARD.CSS - VERSIÓN FINAL (LAYOUT + ICONOS + HOVER)
+   ========================================================================== */
+
+/* 1. VARIABLES & FONDOS */
+:root {
+    --sidebar-w: 20rem;
+    /* Ancho abierto */
+    --sidebar-c: 6.5rem;
+    /* Ancho cerrado */
+}
+
+#code-bg {
+    position: fixed;
+    inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=2070&auto=format&fit=crop');
+    background-size: 750px;
+    opacity: 0.25;
+    mix-blend-mode: plus-lighter;
+    filter: grayscale(100%) contrast(1.4);
+    animation: panCode 80s linear infinite;
+    z-index: 0;
+    pointer-events: none;
+}
+
+#grid-bg {
+    position: fixed;
+    inset: 0;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    mask-image: radial-gradient(circle at center, black 20%, transparent 100%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+@keyframes panCode {
+    0% {
+        background-position: 0 0;
+    }
+
+    100% {
+        background-position: 100% 100%;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   2. LAYOUT PRINCIPAL (SOLUCIÓN DE CORTE + COLAPSO)
+   -------------------------------------------------------------------------- */
+aside#sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: var(--sidebar-w) !important;
+    /* Fuerza bruta para el ancho */
+    background-color: rgba(5, 5, 8, 0.95);
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 50;
+    transform: translateX(-100%);
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), width 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+main#main-content {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    margin-left: 0;
+    transition: margin-left 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), width 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* DESKTOP */
+@media (min-width: 1024px) {
+    aside#sidebar {
+        transform: translateX(0) !important;
+    }
+
+    main#main-content {
+        margin-left: var(--sidebar-w) !important;
+        width: calc(100% - var(--sidebar-w)) !important;
+    }
+
+    /* ESTADO CERRADO (USANDO ID PARA PRIORIDAD MÁXIMA) */
+    aside#sidebar.collapsed {
+        width: var(--sidebar-c) !important;
+    }
+
+    main#main-content.expanded {
+        margin-left: var(--sidebar-c) !important;
+        width: calc(100% - var(--sidebar-c)) !important;
+    }
+}
+
+aside.open-mobile {
+    transform: translateX(0) !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. ELEMENTOS INTERNOS DEL SIDEBAR (ICONOS Y HOVER)
+   -------------------------------------------------------------------------- */
+
+/* ESTILO BASE DEL ITEM (ABIERTO) */
+.menu-item {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.25rem;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid transparent;
+}
+
+/* HOVER (EFECTO AL PASAR EL MOUSE) */
+.menu-item:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.1);
+    transform: translateX(4px);
+    /* Movimiento a la derecha */
+}
+
+/* ICONO BASE */
+.sidebar-icon {
+    width: 20px;
+    height: 20px;
+    margin-right: 12px;
+    transition: transform 0.2s ease, color 0.2s ease;
+    color: #6b7280;
+    /* Gris por defecto */
+}
+
+.menu-item:hover .sidebar-icon {
+    transform: scale(1.1);
+    color: var(--neon-c);
+    /* Azul neón al hover */
+}
+
+/* --- REGLAS CUANDO ESTÁ CERRADO (COLLAPSED) --- */
+@media (min-width: 1024px) {
+
+    /* Ocultar textos */
+    aside#sidebar.collapsed .sidebar-header-text,
+    aside#sidebar.collapsed .kpi-grid,
+    aside#sidebar.collapsed .sidebar-text,
+    aside#sidebar.collapsed .count-badge,
+    aside#sidebar.collapsed #logo-wrapper .sidebar-text {
+        display: none !important;
+    }
+
+    /* Mostrar icono resumen superior */
+    aside#sidebar.collapsed .kpi-collapsed-icon {
+        display: flex !important;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin: 10px 0;
+        width: 100%;
+        padding-top: 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    /* Contenedores */
+    aside#sidebar.collapsed #kpi-container {
+        display: block !important;
+        padding: 0 !important;
+        border: none !important;
+    }
+
+    aside#sidebar.collapsed #stats-area {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        width: 100% !important;
+    }
+
+    /* *** MAGIA DE LOS ICONOS *** */
+    aside#sidebar.collapsed .menu-item {
+        width: 50px !important;
+        height: 50px !important;
+        margin: 4px auto !important;
+        padding: 0 !important;
+        justify-content: center !important;
+        /* Centra el icono X */
+        align-items: center !important;
+        /* Centra el icono Y */
+    }
+
+    /* FORZAR VISIBILIDAD DEL ICONO */
+    aside#sidebar.collapsed .sidebar-icon {
+        margin-right: 0 !important;
+        width: 24px !important;
+        height: 24px !important;
+        display: block !important;
+    }
+
+    /* Quitar desplazamiento en hover cuando está cerrado (se ve feo si se mueve) */
+    aside#sidebar.collapsed .menu-item:hover {
+        transform: none !important;
+        background-color: rgba(255, 255, 255, 0.15);
+    }
+
+    aside#sidebar.collapsed #logo-wrapper {
+        justify-content: center !important;
+        padding: 0 !important;
+    }
+
+    aside#sidebar.collapsed #toggle-sidebar-btn i {
+        transform: rotate(180deg);
+    }
+}
+
+/* --------------------------------------------------------------------------
+   4. BOTONES Y TARJETAS
+   -------------------------------------------------------------------------- */
+#toggle-sidebar-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    right: -14px;
+    width: 28px;
+    height: 28px;
+    background-color: var(--neon-c);
+    color: #000;
+    border: 3px solid #050508;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 100;
+    box-shadow: 0 0 15px rgba(6, 182, 212, 0.5);
+    transition: all 0.3s ease;
+}
+
+#toggle-sidebar-btn:hover {
+    transform: translateY(-50%) scale(1.1);
+    background-color: white;
+}
+
+/* BOTÓN REINICIAR (DISEÑO ORIGINAL) */
+#reset-button {
+    width: 100%;
+    height: 3.5rem;
+    border-radius: 12px;
+    background: rgba(239, 68, 68, 0.08);
+    border: 1px solid rgba(239, 68, 68, 0.15);
+    color: #f87171;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    transition: all 0.3s ease;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+}
+
+#reset-button:hover {
+    background: rgba(239, 68, 68, 0.2);
+    border-color: rgba(239, 68, 68, 0.6);
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.25);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* TARJETAS */
+.course-card {
+    background: rgba(15, 15, 20, 0.65);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 1.5rem;
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: border-color 0.2s ease, background 0.2s ease;
+    position: relative;
+    transform-style: preserve-3d;
+}
+
+.state-available {
+    border-color: rgba(6, 182, 212, 0.3);
+    cursor: pointer;
+}
+
+.state-available:hover {
+    border-color: var(--neon-c);
+    box-shadow: 0 0 30px rgba(6, 182, 212, 0.15);
+    background: rgba(20, 25, 30, 0.8);
+}
+
+.state-approved {
+    background: rgba(34, 197, 94, 0.05);
+    border: 1px solid rgba(34, 197, 94, 0.2);
+}
+
+.state-approved h4 {
+    color: #4ade80;
+}
+
+.state-locked {
+    opacity: 0.5;
+    background: #0a0a0c;
+    border: 1px dashed #333;
+    cursor: not-allowed;
+    filter: grayscale(1);
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 2px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: var(--neon-c);
+}
+
+.loading-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 5, 8, 0.95);
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+    animation: fadeIn 0.2s;
+    border-radius: 16px;
+}
+
+.spinner {
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--neon-p);
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

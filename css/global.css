@@ -1,0 +1,175 @@
+/* =========================================
+   1. PALETA "CYBER-ACADEMY" (Mantenemos tu favorita)
+   ========================================= */
+:root {
+    --bg-dark: #0f172a;
+    --neon-p: #a855f7;
+    /* Morado */
+    --neon-c: #06b6d4;
+    /* Cian */
+    --unab-orange: #f97316;
+
+    --glass-bg: rgba(15, 23, 42, 0.7);
+    /* Un poco más oscuro para leer mejor */
+    --glass-border: rgba(6, 182, 212, 0.2);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-dark);
+    font-family: 'Outfit', sans-serif;
+    color: #ffffff;
+    overflow-x: hidden;
+    background-image:
+        radial-gradient(circle at 10% 20%, rgba(168, 85, 247, 0.15), transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(6, 182, 212, 0.15), transparent 40%);
+}
+
+/* =========================================
+   2. COMPONENTES Y UTILIDADES
+   ========================================= */
+
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--neon-c), #3b82f6);
+    color: white;
+    font-weight: 700;
+    box-shadow: 0 0 20px rgba(6, 182, 212, 0.4);
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px rgba(6, 182, 212, 0.6);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--neon-p);
+    color: white;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-outline:hover {
+    background: var(--neon-p);
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
+}
+
+/* --- NUEVO: EFECTO GLOW PARA FACULTADES --- */
+.faculty-card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.4s ease;
+}
+
+.faculty-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.2));
+    z-index: 1;
+}
+
+.faculty-card img {
+    transition: transform 0.6s ease;
+}
+
+.faculty-card:hover img {
+    transform: scale(1.1);
+}
+
+.faculty-card:hover {
+    border-color: var(--neon-c);
+    box-shadow: 0 0 30px rgba(6, 182, 212, 0.2);
+    transform: translateY(-5px);
+}
+
+/* Animaciones */
+@keyframes panSlow {
+    0% {
+        transform: scale(1);
+    }
+
+    100% {
+        transform: scale(1.1);
+    }
+}
+
+.animate-pan-slow {
+    animation: panSlow 20s ease-in-out infinite alternate;
+}
+
+.cursor-blink {
+    display: inline-block;
+    width: 3px;
+    height: 1em;
+    background-color: var(--neon-c);
+    margin-left: 5px;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-up {
+    animation: fadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #020617;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--neon-c);
+}
+
+@media (max-width: 1024px) {
+    .hidden-mobile {
+        display: none !important;
+    }
+}

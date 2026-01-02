@@ -1,0 +1,168 @@
+/* ==========================================================================
+   DASHBOARD NUTRICIÓN - ESTÉTICA "ORGANIC FRESHNESS" (LIMA & PIZARRA)
+   ========================================================================== */
+
+:root {
+    --sidebar-w: 20rem;
+    --sidebar-c: 6.5rem;
+    
+    /* PALETA REFINADA: Menos "bosque", más "comida fresca" */
+    --neon-p: #84cc16;   /* Lima Natural (Lime 500) - Más apetitoso */
+    --neon-c: #fb923c;   /* Naranja Cítrico (Orange 400) */
+    --neon-alert: #ef4444; /* Rojo Alerta */
+    
+    /* Fondo de tarjetas: Neutro oscuro con un toque orgánico muy sutil */
+    --card-bg: rgba(20, 25, 23, 0.9); 
+}
+
+/* --- 1. FONDO GLOBAL --- */
+#code-bg {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    background-color: #0c0a09; /* Stone 950 (Casi negro cálido) */
+    
+    /* IMAGEN: "Mercado Fresco" (Se mantiene porque es excelente, pero cambiamos el filtro) */
+    background-image: url('https://images.unsplash.com/photo-1498837167922-ddd27525d352?q=80&w=2070&auto=format&fit=crop');
+    
+    background-size: cover; background-position: center; background-repeat: no-repeat; background-attachment: fixed;
+    
+    /* Bajamos la opacidad para que el fondo no compita con el texto */
+    opacity: 0.3; 
+    mix-blend-mode: normal; 
+    /* Filtro: Menos contraste duro, más natural */
+    filter: brightness(0.5) contrast(1.1) saturate(1.1); 
+    z-index: 0;
+}
+
+#grid-bg {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    /* Patrón punteado muy fino */
+    background-image: radial-gradient(circle, rgba(132, 204, 22, 0.15) 1.5px, transparent 1.5px);
+    background-size: 30px 30px;
+    mask-image: radial-gradient(circle at center, black 60%, transparent 100%);
+    z-index: 1; pointer-events: none;
+}
+
+/* --- 2. LAYOUT PRINCIPAL (FONDO NEUTRO ELEGANTE) --- */
+aside#sidebar {
+    position: fixed; top: 0; left: 0; height: 100vh;
+    width: var(--sidebar-w) !important;
+    
+    /* CAMBIO CLAVE: Ya no es verde saturado. Es un tono muy oscuro y elegante. */
+    background-color: #141c10; /* Dark Organic Green (Casi negro) */
+    
+    border-right: 1px solid rgba(132, 204, 22, 0.2);
+    z-index: 50; transition: all 0.4s ease;
+}
+
+main#main-content {
+    position: relative; width: 100%; min-height: 100vh; margin-left: 0;
+    transition: all 0.4s ease;
+}
+
+@media (min-width: 1024px) {
+    main#main-content { margin-left: var(--sidebar-w) !important; width: calc(100% - var(--sidebar-w)) !important; }
+    aside#sidebar.collapsed { width: var(--sidebar-c) !important; }
+    main#main-content.expanded { margin-left: var(--sidebar-c) !important; width: calc(100% - var(--sidebar-c)) !important; }
+}
+
+/* --- 3. ITEMS DEL MENÚ --- */
+.menu-item {
+    display: flex; align-items: center; 
+    padding: 1rem 1.2rem; 
+    margin-bottom: 0.5rem; border-radius: 8px; cursor: pointer; 
+    transition: all 0.2s ease; border: 1px solid transparent;
+    font-size: 1.1rem; font-weight: 500;
+}
+
+/* HOVER: LIMA FRESCA */
+.menu-item:hover {
+    background-color: rgba(132, 204, 22, 0.15); 
+    border-color: rgba(132, 204, 22, 0.4);
+    box-shadow: 0 0 15px rgba(132, 204, 22, 0.1);
+}
+
+.sidebar-icon {
+    width: 32px; height: 32px; 
+    margin-right: 18px; 
+    transition: all 0.2s ease; 
+    color: #9ca3af; /* Gris neutro por defecto */
+    flex-shrink: 0;
+}
+
+.menu-item:hover .sidebar-icon {
+    transform: scale(1.15); 
+    color: var(--neon-p); /* Se pone Verde Lima */
+}
+
+/* Collapsed logic */
+@media (min-width: 1024px) {
+    aside#sidebar.collapsed .sidebar-header-text,
+    aside#sidebar.collapsed .kpi-grid,
+    aside#sidebar.collapsed .sidebar-text,
+    aside#sidebar.collapsed .count-badge,
+    aside#sidebar.collapsed #logo-wrapper .sidebar-text { display: none !important; }
+    
+    aside#sidebar.collapsed .kpi-collapsed-icon { display: flex !important; justify-content: center; margin: 15px 0; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 10px;}
+    aside#sidebar.collapsed #kpi-container { padding: 0 !important; border: none !important; }
+    aside#sidebar.collapsed .menu-item { justify-content: center !important; padding: 0 !important; height: 70px; width: 70px; margin: 5px auto; }
+    aside#sidebar.collapsed .sidebar-icon { margin: 0 !important; width: 36px; height: 36px; } 
+    aside#sidebar.collapsed #logo-wrapper { justify-content: center; }
+    aside#sidebar.collapsed #toggle-sidebar-btn i { transform: rotate(180deg); }
+}
+
+/* --- 4. TARJETAS --- */
+.course-card {
+    background: var(--card-bg); 
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px;
+    padding: 1.5rem; min-height: 180px; display: flex; flex-direction: column; justify-content: space-between;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2); 
+}
+.state-available { border-color: rgba(132, 204, 22, 0.3); cursor: pointer; }
+.state-available:hover { 
+    transform: translateY(-4px); 
+    box-shadow: 0 10px 30px rgba(132, 204, 22, 0.2); 
+    border-color: var(--neon-p); 
+}
+
+/* APROBADO: LIMA INTENSO */
+.state-approved { 
+    background: rgba(132, 204, 22, 0.15) !important; 
+    border-color: var(--neon-p) !important; 
+}
+.state-approved h4 { color: var(--neon-p) !important; }
+.state-locked { opacity: 0.5; background: #0c0a09; cursor: not-allowed; border: 1px solid rgba(255,255,255,0.05); }
+
+/* Botones Sidebar */
+#toggle-sidebar-btn {
+    position: absolute; top: 50%; right: -14px; width: 28px; height: 28px;
+    background: var(--neon-c); /* Naranja para contraste */
+    color: black; border-radius: 50%; 
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+    box-shadow: 0 0 10px rgba(251, 146, 60, 0.4);
+}
+
+#reset-button {
+    width: 100%; height: 3.5rem; border-radius: 8px;
+    background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.2);
+    color: #fca5a5; 
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    transition: all 0.3s ease; font-size: 0.9rem; font-weight: 700;
+}
+#reset-button:hover {
+    background: rgba(239, 68, 68, 0.9); border-color: transparent;
+    color: white; box-shadow: 0 0 20px rgba(239, 68, 68, 0.4);
+}
+#reset-button i { width: 20px; height: 20px; }
+
+/* --- 5. OVERRIDES --- */
+#kpi-container .text-green-400 { color: #84cc16 !important; } /* Aprobadas -> Lima */
+#kpi-container .text-orange-400 { color: #ffffff !important; } 
+#kpi-container .text-blue-400 { color: #fb923c !important; }   /* Total -> Naranja */
+.sidebar-icon.text-green-400 { color: #84cc16 !important; } 
+
+/* SCROLLBAR */
+.custom-scrollbar::-webkit-scrollbar { width: 5px; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: #1c1917; border-radius: 10px; }
+.custom-scrollbar::-webkit-scrollbar-thumb:hover { background: var(--neon-p); }

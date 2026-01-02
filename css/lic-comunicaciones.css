@@ -1,0 +1,156 @@
+/* ==========================================================================
+   DASHBOARD COMUNICACIONES - ESTÉTICA "STUDIO DARK & NEON POP"
+   ========================================================================== */
+
+:root {
+    --sidebar-w: 20rem;
+    --sidebar-c: 6.5rem;
+    
+    /* PALETA REFINADA: Menos invasiva, más contraste */
+    --neon-p: #818cf8;   /* Indigo Claro (Más luz, menos saturación pesada) */
+    --neon-c: #f472b6;   /* Rosa Suave (Más agradable a la vista) */
+    --neon-alert: #ef4444; /* Rojo Alerta */
+}
+
+/* --- 1. FONDO GLOBAL (LIMPIO Y PROFESIONAL) --- */
+#code-bg {
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100vw; 
+    height: 100vh;
+    
+    /* IMAGEN: Micrófono/Estudio (Misma imagen) */
+    background-image: url('https://images.unsplash.com/photo-1590602847861-f357a9332bbc?q=80&w=2070&auto=format&fit=crop');
+    
+    background-size: cover; 
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    
+    /* AJUSTES DE MEJORA VISUAL */
+    opacity: 0.35; /* Más transparente para que el negro de fondo domine */
+    mix-blend-mode: luminosity; /* Truco: Hace que la imagen sea monocromática pero luminosa */
+    
+    /* Filtro: Sin tinte de color, solo contraste puro */
+    filter: contrast(1.2) brightness(0.6); 
+    z-index: 0;
+}
+
+#grid-bg {
+    position: fixed; 
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    /* Ondas de sonido muy sutiles */
+    background-image: repeating-linear-gradient(90deg, rgba(129, 140, 248, 0.05) 0px, rgba(129, 140, 248, 0.05) 1px, transparent 1px, transparent 60px);
+    background-size: 60px 100%;
+    mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* --- 2. LAYOUT PRINCIPAL (NEGRO ELEGANTE) --- */
+aside#sidebar {
+    position: fixed; top: 0; left: 0; height: 100vh;
+    width: var(--sidebar-w) !important;
+    background-color: #05050a; /* Casi negro absoluto, mucho más limpio */
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    z-index: 50; transition: all 0.4s ease;
+}
+
+main#main-content {
+    position: relative; width: 100%; min-height: 100vh; margin-left: 0;
+    transition: all 0.4s ease;
+}
+
+@media (min-width: 1024px) {
+    main#main-content { margin-left: var(--sidebar-w) !important; width: calc(100% - var(--sidebar-w)) !important; }
+    aside#sidebar.collapsed { width: var(--sidebar-c) !important; }
+    main#main-content.expanded { margin-left: var(--sidebar-c) !important; width: calc(100% - var(--sidebar-c)) !important; }
+}
+
+/* --- 3. ITEMS DEL MENÚ --- */
+.menu-item {
+    display: flex; align-items: center; padding: 0.8rem 1rem; margin-bottom: 0.35rem;
+    border-radius: 8px; cursor: pointer; transition: all 0.2s ease; border: 1px solid transparent;
+}
+.menu-item:hover {
+    background-color: rgba(129, 140, 248, 0.1); 
+    border-color: rgba(129, 140, 248, 0.2);
+}
+
+.sidebar-icon {
+    width: 24px; height: 24px; margin-right: 14px; transition: all 0.2s ease; color: #71717a; flex-shrink: 0;
+}
+.menu-item:hover .sidebar-icon {
+    transform: scale(1.15); color: var(--neon-p); 
+}
+
+/* Collapsed logic */
+@media (min-width: 1024px) {
+    aside#sidebar.collapsed .sidebar-header-text,
+    aside#sidebar.collapsed .kpi-grid,
+    aside#sidebar.collapsed .sidebar-text,
+    aside#sidebar.collapsed .count-badge,
+    aside#sidebar.collapsed #logo-wrapper .sidebar-text { display: none !important; }
+    
+    aside#sidebar.collapsed .kpi-collapsed-icon { display: flex !important; justify-content: center; margin: 15px 0; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 10px;}
+    aside#sidebar.collapsed #kpi-container { padding: 0 !important; border: none !important; }
+    aside#sidebar.collapsed .menu-item { justify-content: center !important; padding: 0 !important; height: 60px; width: 60px; margin: 5px auto; }
+    aside#sidebar.collapsed .sidebar-icon { margin: 0 !important; width: 28px; height: 28px; }
+    aside#sidebar.collapsed #logo-wrapper { justify-content: center; }
+    aside#sidebar.collapsed #toggle-sidebar-btn i { transform: rotate(180deg); }
+}
+
+/* --- 4. TARJETAS (ESTILO CRISTAL OSCURO) --- */
+.course-card {
+    /* Fondo muy oscuro y neutro para máximo contraste con el texto */
+    background: rgba(10, 10, 15, 0.85); 
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px;
+    padding: 1.5rem; min-height: 180px; display: flex; flex-direction: column; justify-content: space-between;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+.state-available { border-color: rgba(255, 255, 255, 0.15); cursor: pointer; }
+.state-available:hover { 
+    transform: translateY(-4px); 
+    box-shadow: 0 10px 40px rgba(129, 140, 248, 0.15); 
+    border-color: var(--neon-p); 
+}
+.state-approved { 
+    background: rgba(129, 140, 248, 0.08) !important; 
+    border-color: var(--neon-p) !important; 
+}
+.state-approved h4 { color: var(--neon-c) !important; }
+.state-locked { opacity: 0.5; background: #000; cursor: not-allowed; }
+
+/* Botones Sidebar */
+#toggle-sidebar-btn {
+    position: absolute; top: 50%; right: -14px; width: 28px; height: 28px;
+    background: var(--neon-p); color: black; border-radius: 50%; 
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+
+#reset-button {
+    width: 100%; height: 3.5rem; border-radius: 8px;
+    background: rgba(244, 114, 182, 0.1); border: 1px solid rgba(244, 114, 182, 0.2);
+    color: #fbcfe8; 
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    transition: all 0.3s ease; font-size: 0.9rem; font-weight: 700;
+}
+#reset-button:hover {
+    background: rgba(244, 114, 182, 0.8); border-color: transparent;
+    color: white; box-shadow: 0 0 20px rgba(244, 114, 182, 0.4);
+}
+#reset-button i { width: 20px; height: 20px; }
+
+/* --- 5. OVERRIDES (COLORES) --- */
+#kpi-container .text-green-400 { color: #f472b6 !important; } /* Aprobadas -> Rosa */
+#kpi-container .text-orange-400 { color: #ffffff !important; } 
+#kpi-container .text-blue-400 { color: #818cf8 !important; }   /* Total -> Indigo */
+.sidebar-icon.text-green-400 { color: #f472b6 !important; }
+
+/* SCROLLBAR */
+.custom-scrollbar::-webkit-scrollbar { width: 5px; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: #27272a; border-radius: 10px; }
+.custom-scrollbar::-webkit-scrollbar-thumb:hover { background: var(--neon-p); }

@@ -1,0 +1,313 @@
+/* ==========================================================================
+   DASHBOARD INGLÉS & NEGOCIOS - ESTÉTICA "GLOBAL BLUE & DIGITAL GOLD"
+   ========================================================================== */
+
+:root {
+    --sidebar-w: 20rem;
+    --sidebar-c: 6.5rem;
+    
+    /* PALETA INTERNACIONAL */
+    --neon-p: #2563eb;   /* Royal Blue (Confianza/Negocios) */
+    --neon-c: #facc15;   /* Gold (Éxito/Dinero) */
+    --neon-alert: #dc2626; /* Rojo Standard */
+}
+
+/* --- 1. FONDO GLOBAL (NUEVA IMAGEN: ENFOQUE EN EL IDIOMA) --- */
+#code-bg {
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100vw; 
+    height: 100vh;
+    background-color: #0f172a;
+    
+    /* NUEVA IMAGEN: Primer plano de un diccionario/texto en inglés */
+    background-image: url('https://images.unsplash.com/photo-1637550430163-512b2a411786?q=80&w=2070&auto=format&fit=crop');
+    
+    background-size: cover; 
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    
+    /* AJUSTES DE VISIBILIDAD */
+    opacity: 0.4; /* Un poco más bajo porque la imagen es de papel claro */
+    mix-blend-mode: normal; 
+    
+    /* Filtro: Alto contraste y tinte azul para integrarla en el tema oscuro */
+    filter: brightness(0.5) contrast(1.3) hue-rotate(200deg) sepia(0.2); 
+    z-index: 0;
+}
+
+#grid-bg {
+    position: fixed; 
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    /* Red de meridianos (Globo terráqueo sutil) */
+    background-image: linear-gradient(rgba(37, 99, 235, 0.1) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(37, 99, 235, 0.1) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(circle at center, black 50%, transparent 100%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* --- 2. LAYOUT PRINCIPAL (NAVY BLUE) --- */
+aside#sidebar {
+    position: fixed; top: 0; left: 0; height: 100vh;
+    width: var(--sidebar-w) !important;
+    background-color: #020617; /* Azul muy oscuro casi negro */
+    border-right: 1px solid rgba(250, 204, 21, 0.2); /* Borde dorado fino */
+    z-index: 50; transition: all 0.4s ease;
+}
+
+main#main-content {
+    position: relative; width: 100%; min-height: 100vh; margin-left: 0;
+    transition: all 0.4s ease;
+}
+
+@media (min-width: 1024px) {
+    main#main-content { margin-left: var(--sidebar-w) !important; width: calc(100% - var(--sidebar-w)) !important; }
+    aside#sidebar.collapsed { width: var(--sidebar-c) !important; }
+    main#main-content.expanded { margin-left: var(--sidebar-c) !important; width: calc(100% - var(--sidebar-c)) !important; }
+}
+
+/* --- 3. ITEMS DEL MENÚ --- */
+.menu-item {
+    display: flex; align-items: center; padding: 0.8rem 1rem; margin-bottom: 0.35rem;
+    border-radius: 8px; cursor: pointer; transition: all 0.2s ease; border: 1px solid transparent;
+}
+.menu-item:hover {
+    background-color: rgba(37, 99, 235, 0.15); border-color: rgba(250, 204, 21, 0.4);
+}
+
+.sidebar-icon {
+    width: 24px; height: 24px; margin-right: 14px; transition: all 0.2s ease; color: #94a3b8; flex-shrink: 0;
+}
+.menu-item:hover .sidebar-icon {
+    transform: scale(1.15); color: var(--neon-c); /* Icono se pone dorado */
+}
+
+/* Collapsed logic */
+@media (min-width: 1024px) {
+    aside#sidebar.collapsed .sidebar-header-text,
+    aside#sidebar.collapsed .kpi-grid,
+    aside#sidebar.collapsed .sidebar-text,
+    aside#sidebar.collapsed .count-badge,
+    aside#sidebar.collapsed #logo-wrapper .sidebar-text { display: none !important; }
+    
+    aside#sidebar.collapsed .kpi-collapsed-icon { display: flex !important; justify-content: center; margin: 15px 0; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 10px;}
+    aside#sidebar.collapsed #kpi-container { padding: 0 !important; border: none !important; }
+    aside#sidebar.collapsed .menu-item { justify-content: center !important; padding: 0 !important; height: 60px; width: 60px; margin: 5px auto; }
+    aside#sidebar.collapsed .sidebar-icon { margin: 0 !important; width: 28px; height: 28px; }
+    aside#sidebar.collapsed #logo-wrapper { justify-content: center; }
+    aside#sidebar.collapsed #toggle-sidebar-btn i { transform: rotate(180deg); }
+}
+
+/* --- 4. TARJETAS (ESTILO CORPORATIVO) --- */
+.course-card {
+    /* Fondo azul oscuro elegante */
+    background: rgba(15, 23, 42, 0.85); 
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 8px;
+    padding: 1.5rem; min-height: 180px; display: flex; flex-direction: column; justify-content: space-between;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+.state-available { border-color: rgba(37, 99, 235, 0.4); cursor: pointer; }
+.state-available:hover { 
+    transform: translateY(-4px); 
+    box-shadow: 0 10px 40px rgba(37, 99, 235, 0.2); 
+    border-color: var(--neon-c); /* Borde dorado al hover */
+}
+.state-approved { 
+    background: rgba(37, 99, 235, 0.15) !important; 
+    border-color: var(--neon-p) !important; 
+}
+.state-approved h4 { color: var(--neon-c) !important; } /* Títulos dorados */
+.state-locked { opacity: 0.5; background: #020617; cursor: not-allowed; }
+
+/* Botones Sidebar */
+#toggle-sidebar-btn {
+    position: absolute; top: 50%; right: -14px; width: 28px; height: 28px;
+    background: var(--neon-c); color: black; border-radius: 50%; 
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+
+#reset-button {
+    width: 100%; height: 3.5rem; border-radius: 8px;
+    background: rgba(220, 38, 38, 0.1); border: 1px solid rgba(220, 38, 38, 0.2);
+    color: #fca5a5; 
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    transition: all 0.3s ease; font-size: 0.9rem; font-weight: 700;
+}
+#reset-button:hover {
+    background: rgba(220, 38, 38, 0.9); border-color: transparent;
+    color: white; box-shadow: 0 0 20px rgba(220, 38, 38, 0.4);
+}
+#reset-button i { width: 20px; height: 20px; }
+
+/* --- 5. OVERRIDES (AZUL Y DORADO) --- *//* ==========================================================================
+   DASHBOARD INGLÉS & NEGOCIOS - ESTÉTICA "GLOBAL BLUE & DIGITAL GOLD"
+   ========================================================================== */
+
+:root {
+    --sidebar-w: 20rem;
+    --sidebar-c: 6.5rem;
+    
+    /* PALETA INTERNACIONAL */
+    --neon-p: #2563eb;   /* Royal Blue (Confianza/Negocios) */
+    --neon-c: #facc15;   /* Gold (Éxito/Dinero) */
+    --neon-alert: #dc2626; /* Rojo Standard */
+}
+
+/* --- 1. FONDO GLOBAL (NUEVA IMAGEN: LIBRO + NEGOCIOS DIGITALES) --- */
+#code-bg {
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100vw; 
+    height: 100vh;
+    background-color: #0f172a;
+    
+    /* NUEVA IMAGEN: Libro abierto con proyección holográfica de "DIGITAL BUSINESS" */
+    background-image: url('https://images.unsplash.com/photo-1588196749597-9ff075ee6b5b?q=80&w=2070&auto=format&fit=crop');
+    
+    background-size: cover; 
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    
+    /* AJUSTES DE VISIBILIDAD */
+    opacity: 0.4; /* Visible pero no distrae */
+    mix-blend-mode: normal; 
+    
+    /* Filtro: Tinte azul y dorado para integrarla en el tema */
+    filter: brightness(0.5) contrast(1.2) hue-rotate(200deg) sepia(0.1); 
+    z-index: 0;
+}
+
+#grid-bg {
+    position: fixed; 
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    /* Red de meridianos (Globo terráqueo sutil) */
+    background-image: linear-gradient(rgba(37, 99, 235, 0.1) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(37, 99, 235, 0.1) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(circle at center, black 50%, transparent 100%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* --- 2. LAYOUT PRINCIPAL (NAVY BLUE) --- */
+aside#sidebar {
+    position: fixed; top: 0; left: 0; height: 100vh;
+    width: var(--sidebar-w) !important;
+    background-color: #020617; /* Azul muy oscuro casi negro */
+    border-right: 1px solid rgba(250, 204, 21, 0.2); /* Borde dorado fino */
+    z-index: 50; transition: all 0.4s ease;
+}
+
+main#main-content {
+    position: relative; width: 100%; min-height: 100vh; margin-left: 0;
+    transition: all 0.4s ease;
+}
+
+@media (min-width: 1024px) {
+    main#main-content { margin-left: var(--sidebar-w) !important; width: calc(100% - var(--sidebar-w)) !important; }
+    aside#sidebar.collapsed { width: var(--sidebar-c) !important; }
+    main#main-content.expanded { margin-left: var(--sidebar-c) !important; width: calc(100% - var(--sidebar-c)) !important; }
+}
+
+/* --- 3. ITEMS DEL MENÚ --- */
+.menu-item {
+    display: flex; align-items: center; padding: 0.8rem 1rem; margin-bottom: 0.35rem;
+    border-radius: 8px; cursor: pointer; transition: all 0.2s ease; border: 1px solid transparent;
+}
+.menu-item:hover {
+    background-color: rgba(37, 99, 235, 0.15); border-color: rgba(250, 204, 21, 0.4);
+}
+
+.sidebar-icon {
+    width: 24px; height: 24px; margin-right: 14px; transition: all 0.2s ease; color: #94a3b8; flex-shrink: 0;
+}
+.menu-item:hover .sidebar-icon {
+    transform: scale(1.15); color: var(--neon-c); /* Icono se pone dorado */
+}
+
+/* Collapsed logic */
+@media (min-width: 1024px) {
+    aside#sidebar.collapsed .sidebar-header-text,
+    aside#sidebar.collapsed .kpi-grid,
+    aside#sidebar.collapsed .sidebar-text,
+    aside#sidebar.collapsed .count-badge,
+    aside#sidebar.collapsed #logo-wrapper .sidebar-text { display: none !important; }
+    
+    aside#sidebar.collapsed .kpi-collapsed-icon { display: flex !important; justify-content: center; margin: 15px 0; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 10px;}
+    aside#sidebar.collapsed #kpi-container { padding: 0 !important; border: none !important; }
+    aside#sidebar.collapsed .menu-item { justify-content: center !important; padding: 0 !important; height: 60px; width: 60px; margin: 5px auto; }
+    aside#sidebar.collapsed .sidebar-icon { margin: 0 !important; width: 28px; height: 28px; }
+    aside#sidebar.collapsed #logo-wrapper { justify-content: center; }
+    aside#sidebar.collapsed #toggle-sidebar-btn i { transform: rotate(180deg); }
+}
+
+/* --- 4. TARJETAS (ESTILO CORPORATIVO) --- */
+.course-card {
+    /* Fondo azul oscuro elegante */
+    background: rgba(15, 23, 42, 0.85); 
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 8px;
+    padding: 1.5rem; min-height: 180px; display: flex; flex-direction: column; justify-content: space-between;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+.state-available { border-color: rgba(37, 99, 235, 0.4); cursor: pointer; }
+.state-available:hover { 
+    transform: translateY(-4px); 
+    box-shadow: 0 10px 40px rgba(37, 99, 235, 0.2); 
+    border-color: var(--neon-c); /* Borde dorado al hover */
+}
+.state-approved { 
+    background: rgba(37, 99, 235, 0.15) !important; 
+    border-color: var(--neon-p) !important; 
+}
+.state-approved h4 { color: var(--neon-c) !important; } /* Títulos dorados */
+.state-locked { opacity: 0.5; background: #020617; cursor: not-allowed; }
+
+/* Botones Sidebar */
+#toggle-sidebar-btn {
+    position: absolute; top: 50%; right: -14px; width: 28px; height: 28px;
+    background: var(--neon-c); color: black; border-radius: 50%; 
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+
+#reset-button {
+    width: 100%; height: 3.5rem; border-radius: 8px;
+    background: rgba(220, 38, 38, 0.1); border: 1px solid rgba(220, 38, 38, 0.2);
+    color: #fca5a5; 
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    transition: all 0.3s ease; font-size: 0.9rem; font-weight: 700;
+}
+#reset-button:hover {
+    background: rgba(220, 38, 38, 0.9); border-color: transparent;
+    color: white; box-shadow: 0 0 20px rgba(220, 38, 38, 0.4);
+}
+#reset-button i { width: 20px; height: 20px; }
+
+/* --- 5. OVERRIDES (AZUL Y DORADO) --- */
+#kpi-container .text-green-400 { color: #facc15 !important; } /* Aprobadas -> Gold */
+#kpi-container .text-orange-400 { color: #ffffff !important; } 
+#kpi-container .text-blue-400 { color: #60a5fa !important; }   /* Total -> Light Blue */
+.sidebar-icon.text-green-400 { color: #facc15 !important; }
+
+/* SCROLLBAR */
+.custom-scrollbar::-webkit-scrollbar { width: 5px; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 10px; }
+.custom-scrollbar::-webkit-scrollbar-thumb:hover { background: var(--neon-p); }
+#kpi-container .text-green-400 { color: #facc15 !important; } /* Aprobadas -> Gold */
+#kpi-container .text-orange-400 { color: #ffffff !important; } 
+#kpi-container .text-blue-400 { color: #60a5fa !important; }   /* Total -> Light Blue */
+.sidebar-icon.text-green-400 { color: #facc15 !important; }
+
+/* SCROLLBAR */
+.custom-scrollbar::-webkit-scrollbar { width: 5px; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 10px; }
+.custom-scrollbar::-webkit-scrollbar-thumb:hover { background: var(--neon-p); }
