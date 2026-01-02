@@ -30,37 +30,37 @@ const locations = [
     { 
         title: "CAMPUS", 
         desc: "Infraestructura moderna, laboratorios especializados y áreas verdes diseñadas para potenciar tu experiencia universitaria.", 
-        img: "../img/campus.jpg"
+        img: "img/campus.jpg"
     },
     { 
         title: "OFICINAS ADMINISTRATIVAS", 
         desc: "Centro de atención integral para gestionar tus inscripciones, pagos y trámites académicos con agilidad y soporte personalizado.", 
-        img: "../img/oficinas-administrativas.jpg"
+        img: "img/oficinas-administrativas.jpg"
     },
     { 
         title: "BIBLIOTECA CENTRAL", 
         desc: "Un espacio de silencio y concentración con acceso a millones de libros digitales.", 
-        img: "../img/biblioteca.jpg"
+        img: "img/biblioteca.jpg"
     },
     { 
         title: "LABORATORIOS DE SALUD", 
         desc: "Equipos de última generación para que practiques con tecnología real.", 
-        img: "../img/laboratorio-salud.jpg" 
+        img: "img/laboratorio-salud.jpg" 
     },
     { 
         title: "CENTRO DE CÓMPUTO", 
         desc: "Laboratorios de alto rendimiento equipados con tecnología de punta y software especializado para diseño, programación e investigación.", 
-        img: "../img/centro-computo.jpg"
+        img: "img/centro-computo.jpg"
     },
     { 
         title: "ZONA DE DESCANSO", 
         desc: "Áreas verdes diseñadas para despejar la mente y conectar con compañeros.", 
-        img: "../img/zona-descanso.jpg" 
+        img: "img/zona-descanso.jpg" 
     },
     { 
         title: "VISTA AÉREA CAMPUS", 
         desc: "Tu nuevo hogar académico. Una ciudad diseñada para la innovación.", 
-        img: "../img/vista-aerea.jpg"
+        img: "img/vista-aerea.jpg"
     }
 ];
 let currentLoc = 0;
@@ -279,4 +279,5 @@ document.addEventListener('DOMContentLoaded', () => {
     typeEffect(); 
     preloadImages(); 
     if(window.lucide) lucide.createIcons(); 
+
 });
